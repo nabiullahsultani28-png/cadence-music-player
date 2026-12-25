@@ -1,0 +1,94 @@
+{
+  "expo": {
+    "name": "Cadence",
+    "slug": "cadence",
+    "version": "1.1.2",
+    "orientation": "default",
+    "icon": "./assets/images/app-icon-v2.png",
+    "scheme": "cadence",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "buildNumber": "2",
+      "icon": "./assets/images/app-icon-v2.png",
+      "bundleIdentifier": "com.sultanilabs.cadence",
+      "supportsTablet": true,
+      "infoPlist": {
+        "UIFileSharingEnabled": true,
+        "LSSupportsOpeningDocumentsInPlace": true
+      }
+    },
+    "android": {
+      "versionCode": 2,
+      "package": "com.sultanilabs.cadence",
+      "icon": "./assets/images/app-icon-v2.png",
+      "adaptiveIcon": {
+        "backgroundColor": "#08080A",
+        "foregroundImage": "./assets/images/app-icon-foreground-v2.png",
+        "monochromeImage": "./assets/images/app-icon-foreground-v2.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+      ],
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/app-icon-v2.png"
+    },
+    "plugins": [
+      "./plugins/with-media3-dedup",
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#08080A",
+          "image": "./assets/images/app-icon-foreground-v2.png",
+          "imageWidth": 180,
+          "dark": {
+            "backgroundColor": "#08080A",
+            "image": "./assets/images/app-icon-foreground-v2.png"
+          }
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true,
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-sqlite",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": false,
+          "savePhotosPermission": false,
+          "granularPermissions": [
+            "audio"
+          ]
+        }
+      ],
+      "expo-asset",
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {}
+    }
+  }
+}

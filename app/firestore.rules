@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Every synced document lives below the authenticated owner's user path.
+    // Field-level validation is added alongside each sync feature before it is
+    // enabled; these rules establish the non-negotiable ownership boundary.
+    match /users/{uid} {
+      allow read, create, update, delete: if owns(uid);
+
+      match /{document=**} {
+        allow read, create, update, delete: if owns(uid);
+      }
+    }
+
+    // New top-level collections are private until explicitly reviewed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

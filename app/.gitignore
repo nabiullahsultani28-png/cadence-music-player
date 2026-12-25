@@ -1,0 +1,66 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+dist-*/
+web-build/
+expo-env.d.ts
+.firebase/
+firebase-debug.log
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files (the documented blank template is safe to commit)
+.env
+.env.*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+
+example
+
+# generated native folders
+/ios
+/android
+
+# Build artifacts (large binaries — don't commit)
+*.apk
+*.aab
+Cadence-preview.apk
+
+# Local logs
+preview-*.log
+expo-web*.log
+expo-preview*.log
+firebase-preview*.log
+node-preview*.log
+static-preview*.log
+auth-emulator*.log
+
+# Your own Firebase project (copy the .example files)
+.firebaserc
+firebase.web-app.json

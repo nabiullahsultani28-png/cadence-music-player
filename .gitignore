@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+# Never commit music or cover art
+*.mp3
+*.m4a
+*.flac
+*.wav
+*.ogg
+*.opus

@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { STREAM_MIGRATION } from './stream-migration.ts';
+
+test('stream migration preserves tracks, rowids, favorites, playlists and waveform relationships', () => {
+  const source = readFileSync(new URL('./db.ts', import.meta.url), 'utf8');
+  const schema = source.match(/const SCHEMA_V1_CORE = `([\s\S]*?)`;/)![1];
+  const db = new DatabaseSync(':memory:');
+  db.exec(schema);
+  db.exec(`INSERT INTO tracks(id, source_kind, title, added_at, favorite, play_count) VALUES ('old', 'managed', 'Original song', 123, 1, 7);
+    INSERT INTO playlists VALUES ('playlist', 'My favorites', 1, 2);
+    INSERT INTO playlist_entries VALUES ('entry', 'playlist', 'old', 0);
+    INSERT INTO waveforms VALUES ('old', 1, 120000, '[0.5]', NULL);`);
+  const before = db.prepare('SELECT rowid, * FROM tracks').get();
+  db.exec('PRAGMA foreign_keys = OFF; BEGIN');
+  db.exec(STREAM_MIGRATION);
+  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
+  db.exec('COMMIT; PRAGMA foreign_keys = ON');
+  const after = db.prepare('SELECT rowid, * FROM tracks').get()!;
+  for (const [key, value] of Object.entries(before!)) assert.equal(after[key], value, key);
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM playlist_entries').get()!.count, 1);
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM waveforms').get()!.count, 1);
+  db.exec("INSERT INTO tracks(id, source_kind, provider_id, title, added_at) VALUES ('audius:one', 'stream', 'one', 'Stream song', 456)");
+  db.exec("INSERT INTO playlist_entries VALUES ('stream-entry', 'playlist', 'audius:one', 1)");
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM playlist_entries').get()!.count, 2);
+  db.exec("DELETE FROM tracks WHERE id = 'old'");
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM playlist_entries').get()!.count, 1);
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM waveforms').get()!.count, 0);
+  db.close();
+});
