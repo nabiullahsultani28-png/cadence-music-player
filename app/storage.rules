@@ -1,0 +1,10 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Audio/artwork upload is deliberately out of scope for the first sync release.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

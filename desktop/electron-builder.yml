@@ -1,0 +1,54 @@
+appId: com.sultanilabs.cadence.desktop
+productName: Cadence
+copyright: Copyright © Sultani Labs
+
+directories:
+  output: dist
+  buildResources: resources
+
+# The shell is fully bundled by esbuild, so nothing from node_modules ships.
+files:
+  - build/**/*
+  - package.json
+
+extraResources:
+  - from: renderer
+    to: renderer
+  - from: resources/icon.png
+    to: icon.png
+
+win:
+  icon: resources/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  artifactName: Cadence-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Cadence
+
+portable:
+  artifactName: Cadence-${version}-portable.exe
+
+# Configured but not buildable from Windows; kept so a Mac/Linux checkout can
+# produce these without editing the config.
+mac:
+  category: public.app-category.music
+  icon: resources/icon.png
+  target:
+    - dmg
+    - zip
+
+linux:
+  category: Audio
+  icon: resources/icon.png
+  target:
+    - AppImage
+    - deb

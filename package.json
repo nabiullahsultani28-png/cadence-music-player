@@ -1,0 +1,21 @@
+{
+  "name": "cadence",
+  "version": "1.1.2",
+  "private": true,
+  "description": "Local-first music player for web, desktop and mobile.",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "setup": "npm ci --prefix app && npm ci --prefix desktop",
+    "web": "node scripts/workspace.mjs web",
+    "build:web": "node scripts/workspace.mjs build:web",
+    "preview:web": "node scripts/workspace.mjs preview:web",
+    "desktop": "node scripts/workspace.mjs desktop",
+    "build:windows": "node scripts/workspace.mjs build:windows",
+    "build:macos": "node scripts/workspace.mjs build:macos",
+    "build:linux": "node scripts/workspace.mjs build:linux",
+    "android": "node scripts/workspace.mjs android",
+    "ios": "node scripts/workspace.mjs ios",
+    "test": "node scripts/workspace.mjs test",
+    "typecheck": "node scripts/workspace.mjs typecheck"
+  }
+}
